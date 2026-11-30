@@ -1,0 +1,21 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - wikipedia
+      - github
+
+general:
+  instance_name: Local Search
+
+search:
+  formats:
+    - html
+    - json
+
+server:
+  limiter: false
+
+engines:
+  - name: wikipedia
+    display_type: [list]

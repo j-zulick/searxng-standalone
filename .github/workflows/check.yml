@@ -1,0 +1,24 @@
+name: Verify search
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  clean-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Generate local secret and validate files
+        run: |
+          python3 -c 'import secrets; print("SEARXNG_SECRET=" + secrets.token_hex(32))' > .env
+          docker compose config --quiet
+      - name: Start pinned service
+        run: docker compose up -d --wait --wait-timeout 90
+      - name: Check actual search result
+        run: python3 scripts/check_search.py
+      - name: Show startup or provider diagnostics
+        if: failure()
+        run: docker compose logs --tail=50 search
+      - name: Clean up
+        if: always()
+        run: docker compose down --volumes

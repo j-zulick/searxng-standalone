@@ -1,0 +1,20 @@
+name: searxng-standalone
+services:
+  search:
+    image: ghcr.io/searxng/searxng:2026.11.23-a7163d091@sha256:a7fc607aa6723f5a8982105bcc5ffba4d1b9fc7c6922a31a88d6e4cba49ef12a
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?Generate .env as described in README.md}
+      SEARXNG_SETTINGS_PATH: /opt/starter/settings.yml
+    ports:
+      - "127.0.0.1:${STARTER_PORT:-8888}:8080"
+    volumes:
+      - ./config/settings.yml:/opt/starter/settings.yml:ro
+    healthcheck:
+      test:
+        - CMD
+        - /usr/local/searxng/.venv/bin/python
+        - -c
+        - "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/healthz', timeout=3).status == 200"
+      interval: 5s
+      timeout: 4s
+      retries: 18
