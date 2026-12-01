@@ -30,6 +30,6 @@ The supplied port mapping is loopback-only. The service configuration has no gat
 
 Create a separate Stack on an authorized server. Set the stack name and Compose project to `searxng-standalone`, use **Git repo** as the source, and enter this repository as `owner/repo`. Select the repository root and `compose.yaml`. Pin the release commit when the installed Komodo version supports it. Add a fresh `SEARXNG_SECRET` in Komodo and choose a free loopback host port with `STARTER_PORT`. Deploy the stack, confirm `search` is healthy, and run the same JSON smoke test via an SSH tunnel.
 
-For updates, verify the candidate with the clean-install CI job, record the last known good revision, deploy the new verified revision, and rerun the smoke test. If the deployment itself regresses, restore the last verified revision and rerun the checks.
+For updates, verify the candidate with the [clean-install CI job](https://github.com/j-zulick/searxng-standalone/actions/workflows/check.yml), record the last known good revision, deploy the new verified revision, and rerun the smoke test. If the deployment itself regresses, restore the last verified revision and rerun the checks.
 
-[Upstream SearXNG](https://github.com/searxng/searxng) · [Search API](https://docs.searxng.org/dev/search_api.html) · [Komodo Compose](https://komo.do/docs/deploy/compose)
+[Published starter releases](https://github.com/j-zulick/searxng-standalone/releases) · [Upstream SearXNG](https://github.com/searxng/searxng) · [Search API](https://docs.searxng.org/dev/search_api.html) · [Komodo Compose](https://komo.do/docs/deploy/compose)
