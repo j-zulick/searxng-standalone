@@ -33,3 +33,20 @@ Create a separate Stack on an authorized server. Set the stack name and Compose 
 For updates, verify the candidate with the clean-install CI job, record the last known good revision, deploy the new verified revision, and rerun the smoke test. If the deployment itself regresses, restore the last verified revision and rerun the checks.
 
 [Upstream SearXNG](https://github.com/searxng/searxng) · [Search API](https://docs.searxng.org/dev/search_api.html) · [Komodo Compose](https://komo.do/docs/deploy/compose)
+
+## Publication and release
+
+- Check the default branch, relevant PRs, tags, releases, assets, and workflow
+  triggers before publishing. Continue matching work. If the requested result
+  already exists, verify it and report the existing URL.
+- Keep documentation-only changes on the default branch through the normal
+  review process. Create a release when requested or when this repository's
+  distribution process requires one. Preserve published tags. If a write times
+  out, inspect the remote state before retrying.
+- Run this repository's required checks on the candidate being delivered.
+  Verify the actual user path. Open the rendered docs or demo, or download
+  and run the published asset when the task includes a release.
+- Lead public examples with the user, their decision, and a working result.
+  Label fixtures, recorded observations, and measured outcomes. Link evidence
+  for claims, preserve upstream credit, and review public files and assets
+  for confidential material and credentials.
