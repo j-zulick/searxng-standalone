@@ -33,3 +33,7 @@ Create a separate Stack on an authorized server. Set the stack name and Compose 
 For updates, verify the candidate with the [clean-install CI job](https://github.com/j-zulick/searxng-standalone/actions/workflows/check.yml), record the last known good revision, deploy the new verified revision, and rerun the smoke test. If the deployment itself regresses, restore the last verified revision and rerun the checks.
 
 [Published starter releases](https://github.com/j-zulick/searxng-standalone/releases) · [Upstream SearXNG](https://github.com/searxng/searxng) · [Search API](https://docs.searxng.org/dev/search_api.html) · [Komodo Compose](https://komo.do/docs/deploy/compose)
+
+## License
+
+The files in this repository are released under the [MIT License](LICENSE). The SearXNG container is upstream software and keeps its own license ([AGPL-3.0](https://github.com/searxng/searxng/blob/master/LICENSE)).
